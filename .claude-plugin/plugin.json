@@ -1,0 +1,26 @@
+{
+  "name": "lofty",
+  "displayName": "Lofty",
+  "version": "1.1.0",
+  "description": "Connects to your Lofty CRM to manage leads, transactions, and communication history, and to build, edit and check your Lofty website.",
+  "author": {
+    "name": "Lofty",
+    "url": "https://lofty.com"
+  },
+  "homepage": "https://lofty.com",
+  "repository": "https://github.com/loftyinc/lofty-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "real estate",
+    "crm",
+    "leads",
+    "transactions",
+    "website",
+    "seo",
+    "blog"
+  ],
+  "icon": "./assets/logo.png",
+  "supportUrl": "https://lofty.com/contact-us",
+  "privacyPolicyUrl": "https://lofty.com/privacy-terms?from=privacy",
+  "termsOfServiceUrl": "https://lofty.com/privacy-terms?from=terms"
+}

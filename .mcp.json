@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lofty": {
+      "type": "http",
+      "url": "https://mcp.lofty.com/mcp"
+    }
+  }
+}

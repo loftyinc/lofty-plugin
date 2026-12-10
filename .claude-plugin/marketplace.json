@@ -1,0 +1,15 @@
+{
+  "name": "lofty",
+  "owner": {
+    "name": "Lofty",
+    "url": "https://lofty.com"
+  },
+  "description": "The Lofty plugin: Lofty CRM and website tools.",
+  "plugins": [
+    {
+      "name": "lofty",
+      "source": "./",
+      "description": "Lofty CRM and website tools for Claude."
+    }
+  ]
+}
