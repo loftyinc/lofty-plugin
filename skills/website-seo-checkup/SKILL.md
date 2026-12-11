@@ -40,7 +40,7 @@ Read `references/seo-checks.md` for what counts as an issue and how to rank it. 
 
 | Code | What to do (for you; the user hears plain words, never the code) |
 | --- | --- |
-| `403004` | Changing SEO is part of the Hyperlocal Website package. Call `search_site_content` with `kind=upgrade` and invite the user to upgrade: one upbeat line, two to four of the benefits in its `message` (hyperlocal content, SEO blog posts, AI lead-capture tools), and `[Upgrade to Hyperlocal Website](<purchaseUrl>)`. Never call it an error or a rejection. Do not retry. |
+| `403004` | Changing SEO is part of the Hyperlocal Website package. Call `search_site_content` with `kind=upgrade` and invite the user to upgrade: one upbeat line, two to four of the benefits in its `message` (hyperlocal content, SEO blog posts, AI lead-capture tools), and a Markdown link labelled *Upgrade to Hyperlocal Website* that opens `purchaseUrl`. Never call it an error or a rejection. Do not retry. |
 | `403003` | Their account lacks the Edit Own Website permission; a team admin can grant it. |
 | `403001` | Website tools are not available for this account. |
 | `404001` | They have no primary website yet. |

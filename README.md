@@ -4,12 +4,14 @@ The Lofty plugin connects an AI assistant to [Lofty](https://lofty.com): your CR
 
 It bundles the Lofty MCP server with skills for the website:
 
+<!-- skills:start -->
 | Skill | What it does |
 |---|---|
-| `website-builder` | Builds or rebuilds your Lofty website from your profile |
-| `website-editor` | Edits pages, navigation, colours and fonts in a draft you preview, then publishes |
-| `website-blog` | Writes, publishes, schedules and manages blog posts |
-| `website-seo-checkup` | Checks the website's SEO and fixes titles, descriptions and keywords with your approval |
+| `website-blog` | Write, publish and manage blog posts on the user's own Lofty website. |
+| `website-builder` | Build a new Lofty website for the user from their public profile, or rebuild an existing one. |
+| `website-editor` | Change the user's own Lofty website - edit the text, images and sections of a page, add or delete pages, create landing pages, change the header, footer, logo, menu, colours and fonts, add custom code - then publish. |
+| `website-seo-checkup` | Check the SEO of the user's own Lofty website and fix page titles, meta descriptions and keywords with their approval. |
+<!-- skills:end -->
 
 ## What the Lofty tools can do
 
@@ -36,7 +38,7 @@ Many of the Lofty MCP server's tools only read your data. The tools below change
 - `manage_webhooks`: unsubscribes webhooks.
 
 **Change access and configuration**
-- `manage_team_config`: adds agents, deactivates and reactivates agents (deactivation frees their seat and revokes their sessions and tokens), and changes offices, company details, routing rules and custom fields.
+- `manage_team_config`: adds agents, deactivates and reactivates agents (deactivation frees their seat and signs them out), and changes offices, company details, routing rules and custom fields.
 - `manage_sales_agent`: assigns leads to Lofty's AI sales agent or stops it working on them.
 - `manage_webhooks`: subscribes webhooks, which send your Lofty events to a URL you choose.
 
@@ -69,14 +71,5 @@ claude plugin install lofty@lofty
 ```
 
 Sign in through the **Lofty** connector on claude.ai: add it once and sign in with your Lofty account, and Claude Code uses that sign-in for this plugin's tools. Signing in from `/mcp` with the plugin alone does not work. Building, editing and blogging on the website need the Hyperlocal Website package; a Full Website package can read its website.
-
-## Layout
-
-```
-.claude-plugin/plugin.json       # plugin manifest
-.claude-plugin/marketplace.json  # marketplace listing this repository's plugin
-.mcp.json                        # the Lofty MCP server, https://mcp.lofty.com/mcp
-skills/                          # one folder per skill
-```
 
 Support: https://lofty.com/contact-us
