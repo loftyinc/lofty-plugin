@@ -76,7 +76,7 @@ Read `guides/add-section` first, every time. It decides what the section is buil
 - Prefer `merge` with only the fields that change. `replace` swaps a whole module and is easy to get wrong.
 - For a small change to how an existing module looks, read `guides/where-to-change`: most are a field or a variant of the module, not CSS. Making a module look like a design is not a small change: see the section above.
 - To add a module the page does not have: pick it from the `kind=docs` list, read `<module>/overview`, take `<module>/<variant>` as its `data`, fill in the text and images, then `insert` it as `{"name": "<module>", "data": {...}}`. Add only modules with `addBlock` true; the others belong to system pages.
-- Custom code goes into a module named `md-custom-code`, in `data.html` (`set_html` on an existing block, `insert` for a new one). Inside html, end a script with the literal `<\/script>`.
+- Custom code goes into a module named `md-custom-code`, in `data.html` (`set_html` on an existing block, `insert` for a new one). Inside html, write the closing tag of a script with a backslash before its slash, or the page cuts the script off there.
 - A write that breaks a guide's rules - custom code, a `[% %]` template, a lead form - is refused, with a message that names the rule. Fix what it names and send again; do not look for a way around it. A successful edit may come back with `notes`: fix those too unless there is a reason not to.
 - The header and footer modules cannot be deleted or moved, and nothing goes above the header or below the footer.
 - A value shown as `<elided ...>` cannot be written back. Read it in full first.
