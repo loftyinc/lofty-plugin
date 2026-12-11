@@ -26,7 +26,7 @@ claude plugin marketplace add loftyinc/lofty-plugin
 claude plugin install lofty@lofty
 ```
 
-Then run `/mcp`, choose **lofty** and sign in with your Lofty account. Building, editing and blogging on the website need the Hyperlocal Website package; a Full Website package can read its website.
+Sign in through the **Lofty** connector on claude.ai: add it once and sign in with your Lofty account, and Claude Code uses that sign-in for this plugin's tools. Signing in from `/mcp` with the plugin alone does not work. Building, editing and blogging on the website need the Hyperlocal Website package; a Full Website package can read its website.
 
 ## Layout
 
@@ -35,7 +35,6 @@ Then run `/mcp`, choose **lofty** and sign in with your Lofty account. Building,
 .claude-plugin/marketplace.json  # marketplace listing this repository's plugin
 .mcp.json                        # the Lofty MCP server, https://mcp.lofty.com/mcp
 skills/                          # one folder per skill
-assets/logo.png                  # icon
 ```
 
 Support: https://lofty.com/contact-us

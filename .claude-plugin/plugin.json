@@ -19,7 +19,7 @@
     "seo",
     "blog"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://lofty.com/contact-us",
   "privacyPolicyUrl": "https://lofty.com/privacy-terms?from=privacy",
   "termsOfServiceUrl": "https://lofty.com/privacy-terms?from=terms"
