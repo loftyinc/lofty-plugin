@@ -1,7 +1,7 @@
 {
   "name": "lofty",
   "displayName": "Lofty",
-  "version": "1.1.2",
+  "version": "1.1.0",
   "description": "Connects to your Lofty CRM to manage leads, transactions, and communication history, and to build, edit and check your Lofty website.",
   "author": {
     "name": "Lofty",
