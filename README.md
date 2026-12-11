@@ -55,21 +55,8 @@ This plugin is made by Lofty, and some results include Lofty's own offers:
 - **Website specialist**: when you would rather have a person finish your website, or are still not happy after several rounds of changes, the website skills offer once to book a free call with Lofty's website specialists; the link comes from `search_site_content`.
 - **Free trial**: when you do not have a Lofty account, `start_free_trial` opens Lofty's sign-in page, where you can start a free 14-day trial.
 
-## Install
+## Getting started
 
-In Claude Code (2.1.275 or later):
-
-```
-/plugin install lofty --marketplace loftyinc/lofty-plugin
-```
-
-Or from a shell:
-
-```
-claude plugin marketplace add loftyinc/lofty-plugin
-claude plugin install lofty@lofty
-```
-
-Sign in through the **Lofty** connector on claude.ai: add it once and sign in with your Lofty account, and Claude Code uses that sign-in for this plugin's tools. Signing in from `/mcp` with the plugin alone does not work. Building, editing and blogging on the website need the Hyperlocal Website package; a Full Website package can read its website.
+Add Lofty from Claude's plugin directory, then sign in through the **Lofty** connector on claude.ai with your Lofty account; the plugin's tools use that sign-in. Building, editing and blogging on the website need the Hyperlocal Website package; a Full Website package can read its website.
 
 Support: https://lofty.com/contact-us

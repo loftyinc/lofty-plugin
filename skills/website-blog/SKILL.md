@@ -23,7 +23,7 @@ Use this skill when the user wants to work on the blog of their own Lofty websit
 ## Changing, taking down or deleting a post
 
 - Find the post with `search_site_blog kind=list` (`keyword` for words in the title), then read it with `kind=post`.
-- To change it, call `manage_site_blog action=save` with its `post_id` and only the fields that change. Leave `publish` out to keep it as it is (a live post stays live with its date). Keep template variables such as `{{Blog Title}}` in SEO fields as they are.
+- To change it, call `manage_site_blog action=save` with its `post_id` and only the fields that change. Leave `publish` out to keep it as it is (a live post stays live with its date). Keep template variables (a name between double curly braces, such as Blog Title) in SEO fields as they are.
 - To take it off the website, use `action=unpublish` (it goes back to draft); to remove it, `action=delete` (it goes to the CMS trash and frees its address). Both ask the user to confirm first. Never delete a post the user did not clearly ask to delete.
 
 ## When something cannot be done
