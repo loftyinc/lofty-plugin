@@ -52,7 +52,7 @@ No tool takes payment. Upgrading a package or buying seats is done in Lofty, not
 This plugin is made by Lofty, and some results include Lofty's own offers:
 
 - **Website upgrade**: when your website is on the Full Website package, tools that change the website answer that the Hyperlocal Website package is needed and include a link to buy it in your Lofty account.
-- **Website specialist**: after several rounds of website changes in one conversation, the `website-editor` skill offers once to book a free call with Lofty's website specialists.
+- **Website specialist**: when you would rather have a person finish your website, or are still not happy after several rounds of changes, the website skills offer once to book a free call with Lofty's website specialists; the link comes from `search_site_content`.
 - **Free trial**: when you do not have a Lofty account, `start_free_trial` opens Lofty's sign-in page, where you can start a free 14-day trial.
 
 ## Install

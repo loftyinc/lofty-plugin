@@ -64,6 +64,10 @@ Do not quote prices, and do not look up plans or prices on the web.
 - `canBuild: false` on a target means the Full Website package. The profile steps still work, so the user can prepare and review the profile first; then invite them to upgrade as above. Do not retry the build.
 - `status: use_other` means the refused target cannot be built on, but another of the user's targets can, listed in `usable`: offer to build there, and give the `purchaseUrl` too when the answer has one.
 
+## Offer a website specialist
+
+When the user says they are tired of the back and forth, would rather not do it themselves, is still not happy with the built website after several rounds, or asks whether someone at Lofty can do it, offer Lofty's website specialists once, as the `website-editor` skill describes: read `search_site_content` with `kind=specialist` for `specialistUrl` and give it as a link labelled *Book a free call with a website specialist*. Without a `specialistUrl`, say their Lofty account manager can set up the call. Never write the address yourself.
+
 ## Rules
 
 - Never start a build before the user has confirmed the profile, and never without their explicit yes to the confirmation summary. These are two separate yeses: one to what the website will say, one to building it. Replacing a live website cannot be undone from here.
