@@ -21,13 +21,14 @@ Many of the Lofty MCP server's tools only read your data. The tools below change
 - `send_message`: sends an SMS or email to a lead.
 - `bulk_lead_action`: queues a mass SMS, mass email, tag change or pipeline-stage change across up to 5,000 leads.
 - `notify_agent`: sends a notification to a teammate.
-- `send_feedback`: sends feedback to Lofty.
+- `send_feedback`: sends your feedback to the Lofty product team, together with a record of the recent Lofty tool calls of the conversation (see "What a send carries").
 
 **Publish**
-- `manage_site_content`: edits website pages, menu, theme and site code, and publishes the draft to the live website.
+- `manage_site_content`: edits website pages, menu, theme and site code in a draft, and publishes the draft to the live website. Creating, copying or deleting a landing page takes effect on the live website at once, without a publish step.
 - `manage_site_blog`: saves, publishes and unpublishes blog posts.
 - `manage_site`: builds or rebuilds the website from your profile.
 - `manage_page_seo`: changes page titles, descriptions and keywords on the live website.
+- `manage_feature_areas`: adds a neighborhood or city to the website and publishes its pages on the live website.
 
 **Delete**
 - `manage_leads`: moves leads to trash and deletes notes and manual logs.
@@ -43,9 +44,18 @@ Many of the Lofty MCP server's tools only read your data. The tools below change
 - `manage_webhooks`: subscribes webhooks, which send your Lofty events to a URL you choose.
 
 **Other changes**
-- `manage_leads`, `manage_transactions`, `create_saved_search`, `update_saved_search`, `pause_saved_searches`, `resume_saved_searches`, `manage_feature_areas`, `generate_lead_insight`: create and update leads, transactions, saved searches, website Feature Areas and AI-generated lead insights.
+- `manage_leads`, `manage_transactions`, `create_saved_search`, `update_saved_search`, `pause_saved_searches`, `resume_saved_searches`, `generate_lead_insight`: create and update leads, transactions, saved searches and AI-generated lead insights.
 
 No tool takes payment. Upgrading a package or buying seats is done in Lofty, not in Claude.
+
+## What a send carries
+
+Each tool sends only what its own request needs. Nothing is read from your computer: no files, project folders, settings, keys or environment are sent.
+
+- `send_message`, `bulk_lead_action`, `notify_agent`: the message text and its recipients.
+- `send_feedback`: your feedback in your own words and its category; if you gave them, what you expected, what happened and the tool it is about; your Lofty team id the name of the assistant app and an anonymous id of the conversation; and a record of the recent Lofty tool calls of the conversation. For each call that record holds the tool name, the time, the names of the arguments, the values of fixed-choice arguments (such as `kind` or `action`), whether it succeeded, how many results it returned and how long it took. It does not hold the other argument values, the results or the conversation.
+- `manage_site`: when you attach a logo image or give a link to one, that one image is copied to Lofty's image storage for the website. No other file is sent.
+- `manage_webhooks`: a subscription makes Lofty send the account events you chose to the URL you gave.
 
 ## Lofty promotion in results
 
