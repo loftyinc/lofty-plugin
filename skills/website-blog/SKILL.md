@@ -26,6 +26,10 @@ Use this skill when the user wants to work on the blog of their own Lofty websit
 - To change it, call `manage_site_blog action=save` with its `post_id` and only the fields that change. Leave `publish` out to keep it as it is (a live post stays live with its date). Keep template variables (a name between double curly braces, such as Blog Title) in SEO fields as they are.
 - To take it off the website, use `action=unpublish` (it goes back to draft); to remove it, `action=delete` (it goes to the CMS trash and frees its address). Both ask the user to confirm first. Never delete a post the user did not clearly ask to delete.
 
+## Pictures in your answer
+
+Show only pictures that a tool returned from the user's own website. Do not add pictures, image cards or links from a web search, also not to illustrate a place or a neighborhood: they belong to other companies' websites, and the user takes them for their own.
+
 ## When something cannot be done
 
 The user never sees error codes, the tool's English error text, status values, post ids they did not ask for, field names, or raw tool output in a code block. Say in one or two plain sentences what happened and what they can do next, in the user's language.

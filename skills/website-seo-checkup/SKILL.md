@@ -30,17 +30,21 @@ Read `references/seo-checks.md` for what counts as an issue and how to rank it. 
 
 ## Fixing page SEO
 
-0. If you are not sure the website can be changed, read `search_site_content` `kind=upgrade` first (with the same `site_id`). On the Full Website package, give the upgrade invitation from the Errors table (`403004` row) before proposing any change, instead of after the user has confirmed one.
+0. Page titles, descriptions and keywords can be changed on both the Full Website and the Hyperlocal Website package: do not check the package or invite an upgrade before proposing them.
 1. Propose new values for each page in a before/after table. Start from `rawTitle` / `rawDescription` / `rawKeywords`, not the rendered text, and keep template variables (a name between double curly braces, such as Company Name) exactly as they are.
 2. When the user approves, call `manage_page_seo` with `action=update` and at most 10 pages, sending only the fields that change.
 3. The first call returns `needsConfirmation` with a `confirm_token` and a summary. Show the summary. Call `manage_page_seo` again with the identical arguments plus `confirm_token` only after the user confirms.
 4. Report each page's result in plain words: changed (with the new values), not found on this website (check you used the right `site_id`), not something SEO can be set on, or could not be changed right now. Do not show the result fields themselves.
 
+## Pictures in your answer
+
+Show only pictures that a tool returned from the user's own website. Do not add pictures, image cards or links from a web search, also not to illustrate a place or a neighborhood: they belong to other companies' websites, and the user takes them for their own.
+
 ## Errors
 
 | Code | What to do (for you; the user hears plain words, never the code) |
 | --- | --- |
-| `403004` | Changing SEO is part of the Hyperlocal Website package. Call `search_site_content` with `kind=upgrade` and invite the user to upgrade: one upbeat line, two to four of the benefits in its `message` (hyperlocal content, SEO blog posts, AI lead-capture tools), and a Markdown link labelled *Upgrade to Hyperlocal Website* that opens `purchaseUrl`. Never call it an error or a rejection. Do not retry. |
+| `403004` | This change is part of the Hyperlocal Website package. Call `search_site_content` with `kind=upgrade` and invite the user to upgrade: one upbeat line, two to four of the benefits in its `message` (hyperlocal content, SEO blog posts, AI lead-capture tools), and a Markdown link labelled *Upgrade to Hyperlocal Website* that opens `purchaseUrl`. Never call it an error or a rejection. Do not retry. |
 | `403003` | Their account lacks the Edit Own Website permission; a team admin can grant it. |
 | `403001` | Website tools are not available for this account. |
 | `404001` | They have no primary website yet. |

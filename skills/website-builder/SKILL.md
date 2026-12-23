@@ -39,6 +39,10 @@ To change an existing website without rebuilding it, use the `website-editor` sk
 - Either way the image is copied to Lofty's CDN. If it is refused, tell the user why (not reachable, too large, not an image) and ask for another.
 - The website of a team member is built with the company's logo, which only the company owner can change. The update then answers with a note saying so and the logo in the profile stays as it was. Pass the note on; do not ask for a different image. Once the website is built, its own logo can be changed with the `website-editor` skill.
 
+## Pictures in your answer
+
+Show only pictures that a tool returned from the user's own website. Do not add pictures, image cards or links from a web search, also not to illustrate a place or a neighborhood: they belong to other companies' websites, and the user takes them for their own.
+
 ## When something cannot be done
 
 The user never sees error codes, the tool's English error text, status values, internal ids (task ids, website or page ids they did not ask for), parameter or field names, or raw tool output in a code block. Say in one or two plain sentences what happened and what they can do next, in the user's language.
