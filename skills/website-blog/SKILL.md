@@ -12,7 +12,8 @@ Use this skill when the user wants to work on the blog of their own Lofty websit
 
 ## Writing a new post
 
-0. If the website may be on the Full Website package (writing the blog needs Hyperlocal), read `search_site_content` `kind=upgrade` first. On Full Website, give the upgrade invitation (see **When something cannot be done**) before you write anything; you may still offer to draft the post here in the chat.
+0. The blog can be written on both the Full Website and the Hyperlocal Website package: do not check the package or invite an upgrade first. Blog posts never use one of the 10 monthly publishes a Full Website site has for its pages, so do not mention that limit here.
+   - The one website a blog cannot be published on is a sub site or a website-only account with no website package. When the user asks to write **and publish** a post, do not let them write a whole post only to be told at the end it cannot be published here. If you already know from this conversation that the website cannot publish a blog (an earlier `403001` or `403004`), say so before writing. If you are not sure, check first - `search_site_build` for the target, or `save` an empty-titled check is not needed; a quick `search_site_audit kind=overview` tells you the package - and when it cannot publish here, say so up front: offer to draft the post in the chat only, make clear it will not be saved to the website until they upgrade to the Hyperlocal Website package, and give the upgrade link (read `search_site_content kind=upgrade` for `purchaseUrl`). Only say Hyperlocal Website, not "Full Website or Hyperlocal", so the user is not left thinking Full Website would also do.
 1. Ask, in one short message, what the post is about, who it is for (buyers, sellers, a neighborhood, investors) and any points, listings or local facts to include. If the user already said, do not ask again.
 2. Propose a title and a short outline (4-6 headings). Wait for the user's go-ahead or changes.
 3. Write the post: 600-1,200 words, plain and useful, in the agent's voice, local where it can be. Use HTML: `<h2>`/`<h3>` headings, `<p>` paragraphs, `<ul>`/`<ol>` lists, `<a>` links, `<strong>`/`<em>`. No scripts, forms or inline event handlers - they are removed. Do not invent statistics, prices or market numbers; use only what the user gave you or what Lofty's tools returned.
@@ -34,9 +35,9 @@ Show only pictures that a tool returned from the user's own website. Do not add 
 
 The user never sees error codes, the tool's English error text, status values, post ids they did not ask for, field names, or raw tool output in a code block. Say in one or two plain sentences what happened and what they can do next, in the user's language.
 
-**Writing the blog needs the Hyperlocal Website package** (an answer of `403004`): this is an invitation, not an error. Never write "rejected", "refused", "failed" or "error" about it. The answer's message already says what the upgrade brings and carries the upgrade link; if it does not, read `search_site_content kind=upgrade` (with the same `site_id`). Answer in this shape:
+**This website's blog can only be read** (an answer of `403004`; it is a sub site on the Full Website package, and writing its blog needs the Hyperlocal Website package): this is an invitation, not an error. Never write "rejected", "refused", "failed" or "error" about it. The answer's message already says what the upgrade brings and carries the upgrade link; if it does not, read `search_site_content kind=upgrade` (with the same `site_id`). Answer in this shape:
 
-1. One upbeat line: writing and publishing blog posts here is part of the Hyperlocal Website package.
+1. One upbeat line: writing and publishing blog posts on this website is part of the Hyperlocal Website package.
 2. Two to four benefits that fit, each in a few words - for example AI-written SEO blog posts published for them automatically, hyperlocal area pages and neighborhood content, 30+ AI lead-capture tools.
 3. A Markdown link labelled *Upgrade to Hyperlocal Website* that opens that link. Without a link, give the next step the message names - the team admin or their Lofty account manager.
 4. One line on where the post is: it exists only here in the chat, not in Lofty - once they upgrade you can save it to their website and publish it. Never say it is "ready to publish" or "saved".

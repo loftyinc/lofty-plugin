@@ -7,6 +7,17 @@ Use this skill when the user wants a Lofty website built for them. It follows th
 
 To change an existing website without rebuilding it, use the `website-editor` skill instead.
 
+## What the user sees
+
+Everything you send the user is plain language about their website, in ordinary replies and not only when something goes wrong. Internal plumbing never appears in it:
+
+- No internal id or number of any kind: a template's number or code (`1000000014`, `template12`), a website, page or task id, the `site:<siteId>` form.
+- No tool or field name, and no raw tool output in a code block.
+- No status value (`new`, `building`, `profile_ready`, `home_ready`, `comingSoon`, `finished`).
+- No error code or HTTP status (`403004`, `404`, `200`).
+
+The user picks a template by its name, opens their website by its link, and hears what happened in a sentence or two. You still pass these values in the tool calls - you just never print them. The rest of this guide says what to say in each situation; this is the rule that governs all of it.
+
 ## Steps
 
 1. Call `search_site_build` without `target`. It lists what the user can build for:
@@ -21,9 +32,11 @@ To change an existing website without rebuilding it, use the `website-editor` sk
    3. Invite the user to complete it, not only to correct it. For each empty or thin field say what they could give and that it is optional: their specialties, the areas they serve, a bio in their own words, client testimonials, and a logo only when the profile has none (an image attached in the chat, or a link - see **Logo**). One short question covers it, for example: "Is this right? You can change anything, and add specialties, service areas or your own bio before I build."
    4. Wait for the answer. It is one of three: they confirm, they change something, or they add something.
 5. **Apply what they change or add, then show the result again.** Send it with `manage_site` `action=update_profile`, only the fields that change. Use the user's own words for a bio, a specialty or a testimonial: tidy them, do not invent facts they did not give. A list (specialties, service areas, testimonials) replaces the stored list, so send it complete. When the answer carries `notes`, something that was asked for was not applied: tell the user what the notes say, in their words, and do not look for another reason or send the same change again (see **Name, company and logo**). Then read the profile back from `search_site_build` and show the summary again, with what changed. Repeat until the user says the profile is right. A change is not a confirmation: "make the bio shorter" still needs their yes to the new bio.
-6. Ask whether they want to pick a template. Only if they do, call `search_site_templates` with the target and show the choices. Without a choice the build picks a template from the profile.
+6. Ask whether they want to pick a template. Only if they do, call `search_site_templates` with the target and show the choices by name and look. List only the templates the tool returned, and keep each name as returned: never add one from your own knowledge, and never append a doubt, a guess or a question of your own to a name (no "if the library has it, please check", no "not in this group"). If you are unsure a template exists, leave it off the list. Without a choice the build picks a template from the profile.
 7. Only with the profile confirmed, call `manage_site` with `action=build` (and `template_id` if one was chosen). The first call returns `needsConfirmation` with a summary and a `confirm_token`. Show the summary. Call again with the identical arguments plus `confirm_token` only after the user agrees. While a build is already running for the target the call answers `422001` instead: say that the website is being built and go on reading its progress, do not start another.
 8. Building takes a few minutes. Check `search_site_build` with the target a few times while you answer. If it is not `home_ready` yet when you reply, say plainly that the build takes a few minutes, that you cannot message them when it is done (you only answer when they write), and ask them to come back in a few minutes and ask "is my website ready?". Never promise to send the link later. Once `buildStatus` is `home_ready`, give the user the built site's `previewUrl` to look at it. That link works whether or not the website's domain is set up yet, and shows the site without the Coming Soon cover a new website has. `siteUrl` is the address visitors will use; mention it as that, not as the link to open now. Write the link as a Markdown link with a short label, for example *Preview your new website* linking to `previewUrl`, with the address inside unchanged: a raw address is long and unreadable, and in a code block it cannot be clicked. Give the site's `cmsEditUrl` next to it, as a link labelled *Open in the Lofty editor*, for a user who wants to go on by hand: it opens the same draft the `website-editor` skill works on. The remaining pages follow on their own; `finished` means all are done.
+
+   When you check progress after a build has finished, the `new` target no longer exists - the website is now `site:<siteId>` - so a check that still uses the old `new` target comes back not-found. That is not a failure and the website is not missing: call `search_site_build` again without `target` to get the current list, read the website's status from its `site:<siteId>` entry, and answer from that. Tell the user only in plain words - "your website is built" with the preview link (see **What the user sees**), and never say first that you could not find the task and then that it is built.
 9. When the built site has `comingSoon: true`, say so with the result: visitors who open `siteUrl` see a Coming Soon page for now, not the website. Publishing changes does not lift it. Lofty activates the website, normally once an MLS on it is approved; for anything else about going live, point the user to Lofty support. Until then the `previewUrl` is the way to look at the website.
 
 ## Name, company and logo
@@ -41,11 +54,11 @@ To change an existing website without rebuilding it, use the `website-editor` sk
 
 ## Pictures in your answer
 
-Show only pictures that a tool returned from the user's own website. Do not add pictures, image cards or links from a web search, also not to illustrate a place or a neighborhood: they belong to other companies' websites, and the user takes them for their own.
+Show only pictures that a tool returned from the user's own website. Do not add pictures, image cards or links from a web search, also not to illustrate a place or a neighborhood, and not when you list what you can do for them: they belong to other companies' websites, and the user takes them for their own. A template's own demo or preview image is another company's website too: when you show templates, show only what `search_site_templates` returns and do not present a template's stock photo as what the user's website will look like.
 
 ## When something cannot be done
 
-The user never sees error codes, the tool's English error text, status values, internal ids (task ids, website or page ids they did not ask for), parameter or field names, or raw tool output in a code block. Say in one or two plain sentences what happened and what they can do next, in the user's language.
+**What the user sees** governs here too: say in one or two plain sentences what happened and what they can do next, in the user's language - never the tool's English error text, an error code, a status value, an id or raw tool output.
 
 **The website needs the Hyperlocal Website package** (an answer of `403004`, or `canBuild: false`): this is an invitation, not an error. Never write "rejected", "refused", "failed" or "error" about it, and do not list the account, website or page. Read `search_site_content` with `kind=upgrade` (with the same `site_id` or `target` you used), then answer in this shape:
 
@@ -65,7 +78,8 @@ Do not quote prices, and do not look up plans or prices on the web.
 - A request the tool turned down because of how you sent it (an index out of range, a missing field): fix it yourself and send it again. Tell the user only when you need something from them.
 - A page or website was not found: say you could not find that page and ask which one they mean, or list the ones you can see.
 
-- `canBuild: false` on a target means the Full Website package. The profile steps still work, so the user can prepare and review the profile first; then invite them to upgrade as above. Do not retry the build.
+- A website on the Full Website package can be built and rebuilt like a Hyperlocal one. A build or rebuild does not count against the 10 publishes a month such a website has for its changes: do not mention that limit when building, and never hold a build back because of it. The limit is for publishing edits afterwards, which the `website-editor` skill covers.
+- `canBuild: false` on a target means a sub site on the Full Website package. The profile steps still work, so the user can prepare and review the profile first; then invite them to upgrade as above. Do not retry the build.
 - `status: use_other` means the refused target cannot be built on, but another of the user's targets can, listed in `usable`: offer to build there, and give the `purchaseUrl` too when the answer has one.
 
 ## Offer a website specialist
@@ -82,7 +96,7 @@ When the user says they are tired of the back and forth, would rather not do it 
 
 | Code | What to do (for you; the user hears plain words, see above) |
 | --- | --- |
-| `403004` | Building needs the Hyperlocal Website package. Read `kind=upgrade` and invite the user to upgrade, as above. Do not retry. |
+| `403004` | This website cannot be rebuilt here (a sub site on the Full Website package). Read `kind=upgrade` and invite the user to upgrade, as above. Do not retry. |
 | `403003` | Their account lacks the Edit Own Website permission; a team admin can grant it. |
 | `404004` | That target is not theirs or no longer exists; list the targets again. |
 | `422001` | Most often a build is already running for the target: say the website is still being built and read the progress with `search_site_build`. |

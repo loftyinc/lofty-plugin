@@ -10,7 +10,7 @@ It bundles the Lofty MCP server with skills for the website:
 | `website-blog` | Write, publish and manage blog posts on the user's own Lofty website. |
 | `website-builder` | Build a new Lofty website for the user from their public profile, or rebuild an existing one. |
 | `website-editor` | Change the user's own Lofty website - edit the text, images and sections of a page, add or delete pages, create landing pages, change the header, footer, logo, menu, colours and fonts, add custom code - then publish. |
-| `website-seo-checkup` | Check the SEO of the user's own Lofty website and fix page titles, meta descriptions and keywords with their approval. |
+| `website-seo-checkup` | Check the SEO of the user's own Lofty website and fix page titles, meta descriptions, keywords, social sharing images, indexing, sitemap listing and schema, and the site's brand name, keywords and indexing rules, with their approval. |
 <!-- skills:end -->
 
 ## What the Lofty tools can do
