@@ -23,7 +23,7 @@ The user picks a template by its name, opens their website by its link, and hear
 1. Call `search_site_build` without `target`. It lists what the user can build for:
    - `target: "new"` is a purchased package that has no website yet.
    - `target: "site:<siteId>"` is an existing website. **Building for it takes that website down and replaces it.**
-   - An empty list means there is nothing to build for: go to **When the user cannot build**.
+   - An empty list means there is nothing to build for - no website package, or a trial that has ended: go to **No website package to build on** under *When something cannot be done*.
 2. If there are several targets, ask which one. Say plainly which choices replace a live website.
 3. Call `manage_site` with `action=collect_profile` and the target. Collecting takes under a minute. Call `search_site_build` with the target until `buildStatus` is `profile_ready`; do not wait inside one call.
 4. **Show the profile and get it confirmed. Nothing is built before the user has confirmed it.** The whole website - its texts, its pages, its SEO - is written from this profile, so a wrong profile gives a wrong website.
@@ -71,6 +71,14 @@ For example: "Creating new pages is part of **Hyperlocal Website** - and it does
 
 Do not quote prices, and do not look up plans or prices on the web.
 
+**No website package to build on** (an empty target list from `search_site_build`, or `status: purchase` on the upgrade answer): the account has no website package yet - a trial that has ended lands here too. This is an invitation, not an error. Read `search_site_content` with `kind=upgrade` (no `target`, or `target: "new"`), then answer in this shape:
+
+1. One upbeat line: building a website is part of the Hyperlocal Website package.
+2. A short list of two to four benefits from the upgrade `message`, each in a few words.
+3. A clear link: a Markdown link labelled *Upgrade to Hyperlocal Website* that opens `purchaseUrl`. Without a `purchaseUrl` (`not_offered`, `needs_permission`), give the message's next step instead - the team admin or their Lofty account manager.
+
+Never say the build was "refused" or "failed", never show an error code or status, and never tell them to buy a package without giving the link when the answer carries one.
+
 **Other things that go wrong:**
 
 - The website service did not answer or was unavailable: say it did not respond just now and offer to try again in a moment. Do not describe the outage.
@@ -78,7 +86,7 @@ Do not quote prices, and do not look up plans or prices on the web.
 - A request the tool turned down because of how you sent it (an index out of range, a missing field): fix it yourself and send it again. Tell the user only when you need something from them.
 - A page or website was not found: say you could not find that page and ask which one they mean, or list the ones you can see.
 
-- A website on the Full Website package can be built and rebuilt like a Hyperlocal one. A build or rebuild does not count against the 10 publishes a month such a website has for its changes: do not mention that limit when building, and never hold a build back because of it. The limit is for publishing edits afterwards, which the `website-editor` skill covers.
+- A website on the Full Website package can be built and rebuilt like a Hyperlocal one. A build or rebuild does not count against the 3 publishes a month such a website has for its changes: do not mention that limit when building, and never hold a build back because of it. The limit is for publishing edits afterwards, which the `website-editor` skill covers.
 - `canBuild: false` on a target means a sub site on the Full Website package. The profile steps still work, so the user can prepare and review the profile first; then invite them to upgrade as above. Do not retry the build.
 - `status: use_other` means the refused target cannot be built on, but another of the user's targets can, listed in `usable`: offer to build there, and give the `purchaseUrl` too when the answer has one.
 
