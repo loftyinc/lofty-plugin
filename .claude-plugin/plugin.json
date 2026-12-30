@@ -2,7 +2,7 @@
   "name": "lofty",
   "displayName": "Lofty",
   "version": "1.1.4",
-  "description": "Connects to your Lofty CRM to manage leads, transactions, and communication history, and to build, edit and check your Lofty website. It can send messages to leads and teammates, publish to your live website, and delete records and pages.",
+  "description": "Connects to your Lofty CRM to manage leads, transactions, and communication history, to build and change Smart Plans, and to build, edit and check your Lofty website. It can send messages to leads and teammates, publish to your live website, and delete records, Smart Plans and pages.",
   "author": {
     "name": "Lofty",
     "url": "https://lofty.com"
@@ -15,6 +15,8 @@
     "crm",
     "leads",
     "transactions",
+    "smart plans",
+    "drip campaigns",
     "website",
     "seo",
     "blog"

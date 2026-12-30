@@ -2,11 +2,12 @@
 
 The Lofty plugin connects an AI assistant to [Lofty](https://lofty.com): your CRM (leads, transactions, communication history) and your Lofty website.
 
-It bundles the Lofty MCP server with skills for the website:
+It bundles the Lofty MCP server with skills for Smart Plans and the website:
 
 <!-- skills:start -->
 | Skill | What it does |
 |---|---|
+| `smart-plan-agent` | Find, create, change and delete the user's Smart Plans - automated sequences of emails, texts, tasks, waits and branches that run for each lead or each transaction. |
 | `website-blog` | Write, publish and manage blog posts on the user's own Lofty website. |
 | `website-builder` | Build a new Lofty website for the user from their public profile, or rebuild an existing one. |
 | `website-editor` | Change the user's own Lofty website - edit the text, images and sections of a page, add or delete pages, create landing pages, change the header, footer, logo, menu, colours and fonts, add custom code - then publish. |
@@ -21,6 +22,8 @@ Many of the Lofty MCP server's tools only read your data. The tools below change
 - `send_message`: sends an SMS or email to a lead.
 - `bulk_lead_action`: queues a mass SMS, mass email, tag change or pipeline-stage change across up to 5,000 leads.
 - `notify_agent`: sends a notification to a teammate.
+- `apply_smart_plan`: puts a lead or a transaction into a Smart Plan, which starts its emails, texts and tasks. A plan for transactions can also change the transaction.
+- `manage_smart_plans`: with Auto Apply on, a plan takes in matching leads or transactions by itself and sends its messages. Creating a plan that way asks for your confirmation first, and so does every change to a plan.
 - `send_feedback`: sends your feedback to the Lofty product team, together with a record of the recent Lofty tool calls of the conversation (see "What a send carries").
 
 **Publish**
@@ -36,6 +39,7 @@ Many of the Lofty MCP server's tools only read your data. The tools below change
 - `manage_site_content`: deletes pages and discards drafts.
 - `manage_site_blog`: deletes blog posts.
 - `delete_saved_search`: deletes a lead's saved searches.
+- `manage_smart_plans`: deletes Smart Plans, after you confirm.
 - `manage_webhooks`: unsubscribes webhooks.
 
 **Change access and configuration**
@@ -45,6 +49,7 @@ Many of the Lofty MCP server's tools only read your data. The tools below change
 
 **Other changes**
 - `manage_leads`, `manage_transactions`, `create_saved_search`, `update_saved_search`, `pause_saved_searches`, `resume_saved_searches`, `generate_lead_insight`: create and update leads, transactions, saved searches and AI-generated lead insights.
+- `manage_smart_plans`: creates and changes Smart Plans.
 
 No tool takes payment. Upgrading a package or buying seats is done in Lofty, not in Claude.
 
@@ -53,6 +58,7 @@ No tool takes payment. Upgrading a package or buying seats is done in Lofty, not
 Each tool sends only what its own request needs. Nothing is read from your computer: no files, project folders, settings, keys or environment are sent.
 
 - `send_message`, `bulk_lead_action`, `notify_agent`: the message text and its recipients.
+- `manage_smart_plans`, `apply_smart_plan`: the plan's settings and steps, including the wording of its emails and texts, or the plan and the lead or transaction to put into it.
 - `send_feedback`: your feedback in your own words and its category; if you gave them, what you expected, what happened and the tool it is about; your Lofty user id and team id; the name of the assistant app; anonymous ids of the conversation and the request; and a record of up to 20 Lofty tool calls made in the conversation in the last two hours. For each call that record holds the tool name, the time, the names of the arguments, the values of fixed-choice arguments (such as `kind` or `action`), the Lofty API operations it called with their status and timing, whether it succeeded, how many results it returned, and your language and country or region when the assistant app gives them. It does not hold the other argument values, the results or the conversation.
 - `manage_site`: when you attach a logo image or give a link to one, that one image is copied to Lofty's image storage for the website. No other file is sent.
 - `manage_webhooks`: a subscription makes Lofty send the account events you chose to the URL you gave.
