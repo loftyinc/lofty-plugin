@@ -139,7 +139,7 @@ A task is assigned to, and a message is sent from, the lead's assigned agent. Le
 
 **Zapier.** The step does nothing until its webhook is connected to a Zap in the Smart Plan editor. Tell the user that, and do not say that it already works.
 
-**A plan to start** has to be one this plan may start: a `my` plan starts only `my` plans, a company-wide plan only company-wide plans, and an office plan company-wide and office plans. For an office plan, pick a plan of the same office or the company: the API does not check which office the other plan belongs to.
+**A plan to start** has to be one this plan may start: a `my` plan starts only `my` plans, a company-wide plan only company-wide plans, and an office plan company-wide and office plans. For an office plan, pick a plan of the same office or the company.
 
 **Buyer alert (`auto_alert`)**
 

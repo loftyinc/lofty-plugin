@@ -83,14 +83,15 @@ When the user does not know how to start, offer two or three requests from the l
 }
 ```
 
-**"Wake up the leads I have not talked to in 90 days: a text now, an email on day 4, then remind me to call on day 10."** Every lead who matches enters at once, so tell the user this together with the summary.
+**"Wake up the leads I have not talked to in 90 days: a text now, an email on day 4, then remind me to call on day 10. Stop when they reply."** Every lead who matches enters at once, so tell the user this together with the summary.
 
 ```json
 {
   "planMeta": {
     "name": "Wake Up Quiet Leads",
     "leadTypes": ["buyer", "seller"],
-    "autoApply": true
+    "autoApply": true,
+    "autoPause": { "leadResponse": true }
   },
   "triggers": [
     { "id": "trig&1", "triggerKind": "lead_details_changed", "advancedChecked": true,
@@ -145,7 +146,7 @@ When the user does not know how to start, offer two or three requests from the l
     { "select": { "kind": "end" }, "insertBefore": { "kind": "wait", "wait": 3 } },
     { "select": { "kind": "end" }, "insertBefore": { "kind": "action", "actionId": "auto_text",
         "subject": "After the call",
-        "body": "Hi #lead_first_name#, sorry if I missed you earlier this week. When is a good time to talk? #agent_first_name#" } }
+        "body": "Hi #lead_first_name#, what would help you most with your move right now? #agent_first_name#" } }
   ]
 }
 ```

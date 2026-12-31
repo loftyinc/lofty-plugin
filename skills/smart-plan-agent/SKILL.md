@@ -15,6 +15,8 @@ There are two kinds of plan. Most run for a **lead**, and that is what this guid
 | `manage_smart_plans` | `action=validate` / `create` (with `plan`), `update` (with `plan_id`, `changes`), `delete` (with `plan_id`) |
 | `apply_smart_plan` | puts one lead or one transaction into one plan, which starts it at once. `lead_id` comes from `search_leads`, `transaction_id` from `search_transactions`; which one depends on the plan's `targetObject`. Name the lead or transaction and the plan to the user before they confirm. If they have not seen what the plan sends, read it with `kind=detail` first and tell them which emails, texts and changes it will make: the confirmation does not list them. One lead or transaction for each call and each yes. For "put all my Zillow leads in it", offer a plan with the trigger `lead_details_changed`, a filter and `"advancedChecked": true` instead, and say that every lead who matches enters at once |
 
+If these tools are not available, tell the user to connect Lofty first. Never ask for an API key or a password in the conversation.
+
 Read the reference you need before you write the JSON. Copy field names and values from it letter for letter; never make one up.
 
 | For | Read |
@@ -115,18 +117,3 @@ One thing Smart Plans do not do at all: go back to an earlier step. For somethin
 - Do not show the JSON unless they ask for it.
 - Say "created" only after `created`, and "updated" only after `updated`.
 - A plan sends messages to real people. Never apply it to a lead or a transaction, or turn on Auto Apply, unless the user asked for that.
-
-## Without the Lofty tools
-
-The same requests work over Lofty's REST API with the user's own API key. The bodies are the ones described in the references.
-
-| Request | Body |
-|---|---|
-| `POST /v2.0/ai-agent/smart-plans/validate` | the outline |
-| `POST /v2.0/ai-agent/smart-plans` | the outline; with Auto Apply on, the second time also `confirmCode` |
-| `PATCH /v2.0/ai-agent/smart-plans/{planId}` | `edits` and `planMeta`; the second time also `confirmCode` |
-| `DELETE /v2.0/ai-agent/smart-plans/{planId}` | none; the second time the code goes in the `X-Confirm-Code` header |
-
-There the confirmation is `status: needs_confirmation` with a `confirmCode`. Creating a plan asks for one when `autoApply` is on, or when a `transaction_date` trigger has `"includeExisting": true` (which turns it on): show the user the `summary`, and once they agree send the same outline again with that `confirmCode` next to `planMeta`. `GET /v2.0/smart-plans` and `GET /v2.0/smart-plans/{planId}` read plans. `POST /v2.0/leads/{leadId}/smart-plans` with `planId` applies one to a lead at once, without a confirmation of its own, so first tell the user what the plan sends (`GET /v2.0/smart-plans/{planId}` has it) and ask. `POST /v2.0/transactions/{transactionId}/smart-plans` with `planId` applies one to a transaction, and takes `confirmCode` the second time; that code is good for one apply within an hour.
-
-An error has a `code` and a `message`. `200156`: a plan with this name is being created right now. `200157`: it is not certain whether the change was saved. After either one, look the plan up before you send anything again. `200149`: nothing was saved, and trying again a little later is safe.
