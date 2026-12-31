@@ -31,7 +31,7 @@ The `subject` of a text or a notification is only the step's name in the editor.
 |---|---|
 | the lead's assigned agent (use this when the user does not say who) | `{ "type": 1, "roleId": 10 }` |
 | a role, by name | `{ "roleName": "ISA" }` |
-| any email address | `{ "type": 0, "email": "someone@example.com" }` |
+| any email address | `{ "type": 0, "email": "ADDRESS" }`, with the full email address the user gave in place of ADDRESS |
 
 In a lead plan, an email or a text always goes to the lead and has no recipient field (in a transaction plan an email can go to a role on the deal, see `transactions.md`). To tell a spouse, a lender or a colleague something, use a `notification` to their email address.
 
@@ -47,7 +47,7 @@ In a lead plan, an email or a text always goes to the lead and has no recipient 
     "subject": "New lead needs a call",
     "body": "#lead_name# has been in the welcome plan for two days. Please give them a call.",
     "sendTo": [{ "type": 1, "roleId": 10 }, { "roleName": "ISA" },
-               { "type": 0, "email": "assistant@example.com" }] }
+               { "type": 0, "email": "ADDRESS" }] }
 ]
 ```
 

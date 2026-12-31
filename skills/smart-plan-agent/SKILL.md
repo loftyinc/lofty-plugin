@@ -123,10 +123,10 @@ The same requests work over Lofty's REST API with the user's own API key. The bo
 | Request | Body |
 |---|---|
 | `POST /v2.0/ai-agent/smart-plans/validate` | the outline |
-| `POST /v2.0/ai-agent/smart-plans` | the outline |
+| `POST /v2.0/ai-agent/smart-plans` | the outline; with Auto Apply on, the second time also `confirmCode` |
 | `PATCH /v2.0/ai-agent/smart-plans/{planId}` | `edits` and `planMeta`; the second time also `confirmCode` |
-| `DELETE /v2.0/ai-agent/smart-plans/{planId}` | none; the second time `?confirmCode=...` |
+| `DELETE /v2.0/ai-agent/smart-plans/{planId}` | none; the second time the code goes in the `X-Confirm-Code` header |
 
-There the confirmation is `status: needs_confirmation` with a `confirmCode`. Creating a plan with `autoApply` on, or with a `transaction_date` trigger that has `"includeExisting": true` (which turns it on), is not stopped for a confirmation: send it to `validate`, show the user the `summary`, and create it only after they agree. `GET /v2.0/smart-plans` and `GET /v2.0/smart-plans/{planId}` read plans. `POST /v2.0/leads/{leadId}/smart-plans` with `planId` applies one to a lead at once, without a confirmation of its own, so first tell the user what the plan sends (`GET /v2.0/smart-plans/{planId}` has it) and ask. `POST /v2.0/transactions/{transactionId}/smart-plans` with `planId` applies one to a transaction, and takes `confirmCode` the second time; that code is good for one apply within an hour.
+There the confirmation is `status: needs_confirmation` with a `confirmCode`. Creating a plan asks for one when `autoApply` is on, or when a `transaction_date` trigger has `"includeExisting": true` (which turns it on): show the user the `summary`, and once they agree send the same outline again with that `confirmCode` next to `planMeta`. `GET /v2.0/smart-plans` and `GET /v2.0/smart-plans/{planId}` read plans. `POST /v2.0/leads/{leadId}/smart-plans` with `planId` applies one to a lead at once, without a confirmation of its own, so first tell the user what the plan sends (`GET /v2.0/smart-plans/{planId}` has it) and ask. `POST /v2.0/transactions/{transactionId}/smart-plans` with `planId` applies one to a transaction, and takes `confirmCode` the second time; that code is good for one apply within an hour.
 
 An error has a `code` and a `message`. `200156`: a plan with this name is being created right now. `200157`: it is not certain whether the change was saved. After either one, look the plan up before you send anything again. `200149`: nothing was saved, and trying again a little later is safe.
